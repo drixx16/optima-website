@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O.P.T.I.M.A. // Royal OS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>.view,.tab{display:none}.view.active,.tab.active{display:flex}.tab.active{display:block}.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,0.6);backdrop-filter:blur(4px);z-index:9999;align-items:center;justify-content:center}.modal.open{display:flex!important}</style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-900 pb-16">
+  <div id="landing-view" class="view active min-h-screen items-center justify-center p-6 bg-gradient-to-br from-blue-950 via-blue-900 to-slate-900 text-white">
+    <div class="text-center space-y-6 max-w-sm w-full">
+      <div class="space-y-2">
+        <h1 class="text-4xl font-black text-amber-400 tracking-wider">O.P.T.I.M.A.</h1>
+        <p class="text-xs text-slate-300">Next-Generation Royal OS Supply Chain & Dashboard</p>
+      </div>
+      <button onclick="openRoleModal()" class="w-full bg-amber-500 text-slate-950 font-bold py-3.5 rounded-xl text-sm shadow-lg hover:bg-amber-400 transition-all">Get Started</button>
+    </div>
+  </div>
+  <div id="login-view" class="view min-h-screen items-center justify-center p-6 bg-gradient-to-br from-blue-950 via-blue-900 to-slate-900 text-white">
+    <div class="bg-white/10 backdrop-blur-xl p-6 rounded-2xl w-full max-w-sm space-y-4 border border-amber-400/20 shadow-2xl">
+      <div class="text-center space-y-1"><h1 class="text-2xl font-black text-amber-400">O.P.T.I.M.A.</h1><p class="text-xs text-slate-300">Sign In to Dashboard</p></div>
+      <input type="email" placeholder="Email Address" class="w-full bg-slate-900/50 border border-slate-700 p-3 rounded-xl text-xs text-white">
+      <input type="password" placeholder="Password" class="w-full bg-slate-900/50 border border-slate-700 p-3 rounded-xl text-xs text-white">
+      <button onclick="openRoleModal()" class="w-full bg-amber-500 text-slate-950 font-bold py-3 rounded-xl text-xs">Sign In</button>
+      <div class="text-center text-[11px] text-amber-300 pt-2"><a href="#" onclick="openRoleModal()" class="hover:underline">Create Account</a></div>
+    </div>
+  </div>
+  <div id="role-modal" class="modal p-4"><div class="bg-white rounded-2xl p-6 w-full max-w-xs space-y-4 text-center shadow-2xl text-xs">
+    <h3 class="font-bold text-sm text-blue-950">Sign in or up as:</h3>
+    <button onclick="selectRoleType('owner')" class="w-full bg-blue-950 text-white font-bold py-3 rounded-xl">Business Owner</button>
+    <button onclick="selectRoleType('supplier')" class="w-full bg-amber-500 text-slate-950 font-bold py-3 rounded-xl">Supplier</button>
+    <button onclick="toggleModal('role-modal', false)" class="text-slate-400 pt-2">Cancel</button>
+  </div></div>
+  <div id="owner-signup-view" class="view min-h-screen items-center justify-center p-6 bg-gradient-to-br from-blue-950 via-blue-900 to-slate-900 text-white">
+    <div class="bg-white/10 backdrop-blur-xl p-6 rounded-2xl w-full max-w-sm space-y-3 border border-amber-400/25 shadow-2xl text-xs">
+      <h1 class="text-base font-bold text-amber-400 text-center">Create Your Business Account</h1>
+      <input type="text" placeholder="Business Name" class="w-full bg-slate-900/50 border border-slate-700 p-2.5 rounded-xl text-white">
+      <input type="email" placeholder="Email" class="w-full bg-slate-900/50 border border-slate-700 p-2.5 rounded-xl text-white">
+      <input type="password" placeholder="Password" class="w-full bg-slate-900/50 border border-slate-700 p-2.5 rounded-xl text-white">
+      <button onclick="switchView('app-view')" class="w-full bg-amber-500 text-slate-950 font-bold py-3 rounded-xl">Create Account</button>
+    </div>
+  </div>
+  <div id="supplier-signup-view" class="view min-h-screen items-center justify-center p-6 bg-gradient-to-br from-blue-950 via-blue-900 to-slate-900 text-white">
+    <div class="bg-white/10 backdrop-blur-xl p-6 rounded-2xl w-full max-w-sm space-y-3 border border-amber-400/25 shadow-2xl text-xs">
+      <h1 class="text-base font-bold text-amber-400 text-center">Create Your Supplier Account</h1>
+      <input type="text" placeholder="Supplier Name" class="w-full bg-slate-900/50 border border-slate-700 p-2.5 rounded-xl text-white">
+      <input type="email" placeholder="Email" class="w-full bg-slate-900/50 border border-slate-700 p-2.5 rounded-xl text-white">
+      <input type="password" placeholder="Password" class="w-full bg-slate-900/50 border border-slate-700 p-2.5 rounded-xl text-white">
+      <button onclick="switchView('app-view')" class="w-full bg-amber-500 text-slate-950 font-bold py-3 rounded-xl">Create Account</button>
+    </div>
+  </div>
+  <div id="app-view" class="view flex-col min-h-screen bg-slate-50">
+    <header class="bg-blue-950 text-white px-4 py-3 flex justify-between items-center sticky top-0 z-10 shadow">
+      <div class="flex items-center space-x-2"><span class="bg-amber-500 text-slate-950 font-bold px-2 py-0.5 rounded text-xs">O</span><span class="font-bold text-xs text-amber-400">O.P.T.I.M.A.</span></div>
+      <div class="flex items-center space-x-3">
+        <button onclick="toggleModal('notifications-modal', true)" class="relative text-amber-400 hover:text-amber-300 text-sm">
+          <i class="fa-solid fa-bell"></i>
+          <span class="absolute -top-1 -right-1 bg-rose-500 text-white text-[9px] w-3.5 h-3.5 rounded-full flex items-center justify-center font-bold">2</span>
+        </button>
+        <button onclick="switchView('landing-view')" class="text-xs text-slate-300 hover:text-white" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+      </div>
+    </header>
+    <nav class="bg-white border-b border-slate-200 px-3 py-2 flex space-x-3 overflow-x-auto text-xs font-semibold text-slate-600 sticky top-12 z-10">
+      <button onclick="showTab('dash-tab')" class="hover:text-amber-600">Home</button>
+      <button onclick="showTab('orders-tab')" class="hover:text-amber-600">Orders</button>
+      <button onclick="showTab('inventory-tab')" class="hover:text-amber-600">Inventory</button>
+      <button onclick="showTab('priority-tab')" class="hover:text-amber-600">Priority</button>
+      <button onclick="showTab('fulfillment-tab')" class="hover:text-amber-600">Fulfillment</button>
+      <button onclick="showTab('reports-tab')" class="hover:text-amber-600">Reports</button>
+      <button onclick="showTab('ai-tab')" class="hover:text-amber-600">AI Assistant</button>
+      <button onclick="showTab('settings-tab')" class="hover:text-amber-600 text-blue-950 font-bold">Settings</button>
+    </nav>
+    <main id="dash-tab" class="tab active p-4 space-y-4 text-xs">
+      <div class="bg-blue-900 text-white p-4 rounded-2xl shadow space-y-1"><h2 id="welcome-msg" class="font-bold text-sm text-amber-300">Welcome to O.P.T.I.M.A.!</h2><p id="sub-msg" class="text-xs text-slate-200">Dashboard & Supplier Network</p></div>
+      <div id="owner-supplier-section" class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+        <div class="flex justify-between items-center"><h3 class="font-bold text-sm text-blue-950">Supplier Portal</h3><span class="text-[10px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">Active</span></div>
+        <p class="text-slate-500">Manage your catalog items, track raw material supplies, and process incoming business requests.</p>
+      </div>
+    </main>
+    <main id="orders-tab" class="tab p-4 space-y-3 text-xs">
+      <div class="flex justify-between items-center"><h2 class="font-bold text-sm text-blue-950">Orders</h2><button onclick="toggleModal('add-order-modal', true)" class="bg-blue-950 text-white px-3 py-1.5 rounded-xl font-semibold">+ Add Order</button></div>
+      <input type="text" placeholder="Search order..." class="w-full bg-white border p-2.5 rounded-xl">
+      <div class="bg-white rounded-xl border overflow-x-auto"><table class="w-full text-left"><tr class="border-b bg-slate-50 text-[10px] text-slate-500"><th class="p-2">Order</th><th class="p-2">Customer</th><th class="p-2">Product</th><th class="p-2">Qty</th><th class="p-2">Due</th><th class="p-2">Priority</th><th class="p-2">QR</th></tr><tr class="border-b"><td class="p-2 font-bold">#102</td><td class="p-2">Juan</td><td class="p-2">Cocoa Brownie</td><td class="p-2">50</td><td class="p-2">Aug 25</td><td class="p-2 text-rose-600 font-bold">🔴 High</td><td class="p-2"><button onclick="openQr('Order #102', 'Juan - Cocoa Brownie')"><i class="fa-solid fa-qrcode text-blue-950"></i></button></td></tr></table></div>
+    </main>
+    <main id="inventory-tab" class="tab p-4 space-y-3 text-xs">
+      <div class="flex justify-between items-center"><h2 class="font-bold text-sm text-blue-950">Inventory & Stock</h2><button onclick="toggleModal('add-stock-modal', true)" class="bg-blue-950 text-white px-3 py-1.5 rounded-xl font-semibold">+ Add Stock</button></div>
+      <div class="bg-white rounded-xl border overflow-x-auto"><table class="w-full text-left"><tr class="border-b bg-slate-50 text-[10px] text-slate-500"><th class="p-2">Material</th><th class="p-2">Stock</th><th class="p-2">Status</th><th class="p-2">QR</th></tr><tr class="border-b"><td class="p-2 font-bold">Packaging Boxes</td><td class="p-2 text-rose-600 font-bold">20</td><td class="p-2 text-rose-600">⚠️ Shortage</td><td class="p-2"><button onclick="openQr('Packaging Boxes', 'SKU-002')"><i class="fa-solid fa-qrcode text-blue-950"></i></button></td></tr><tr><td class="p-2 font-bold">Cocoa Powder</td><td class="p-2 font-bold text-emerald-600">120</td><td class="p-2 text-emerald-600">Sufficient</td><td class="p-2"><button onclick="openQr('Cocoa Powder', 'SKU-001')"><i class="fa-solid fa-qrcode text-blue-950"></i></button></td></tr></table></div>
+    </main>
+    <main id="priority-tab" class="tab p-4 space-y-3 text-xs">
+      <h2 class="font-bold text-sm text-blue-950">Priority Center</h2>
+      <div class="bg-rose-50 border border-rose-200 p-3 rounded-xl space-y-1"><b class="text-rose-700">🔴 HIGH: Order #102</b><p class="text-slate-600">Customer: Juan | Packaging shortage detected!</p></div>
+    </main>
+    <main id="fulfillment-tab" class="tab p-4 space-y-3 text-xs">
+      <div class="space-y-1"><h2 class="font-bold text-sm text-blue-950">Fulfillment Schedule</h2><p class="text-[11px] text-slate-500">"What orders should we work on and when?"</p></div>
+      <div class="bg-white rounded-xl border overflow-x-auto shadow-sm"><table class="w-full text-left"><tr class="border-b bg-slate-50 text-[10px] text-slate-500"><th class="p-2">Date</th><th class="p-2">Order</th><th class="p-2">Priority</th><th class="p-2">Status</th></tr><tr class="border-b"><td class="p-2 font-bold">Aug 25</td><td class="p-2">#102</td><td class="p-2 text-rose-600 font-bold">🔴 High</td><td class="p-2 text-rose-600">Waiting for Material</td></tr><tr class="border-b"><td class="p-2 font-bold">Aug 26</td><td class="p-2">#103</td><td class="p-2 text-amber-600 font-bold">🟡 Medium</td><td class="p-2 text-emerald-600">Ready</td></tr></table></div>
+    </main>
+    <main id="reports-tab" class="tab p-4 space-y-3 text-xs">
+      <div class="space-y-1"><h2 class="font-bold text-sm text-blue-950">Business Movement Report</h2><p class="text-[11px] text-slate-500">Real-time tracking of operational flow and turnover.</p></div>
+      <div class="bg-white p-3 rounded-xl border shadow-sm space-y-1"><h3 class="font-bold text-amber-600">📦 Flow Velocity</h3><p>Inbound Stock: <b>120 Units</b> | Outbound Orders: <b>14 Active</b> | Stock Turnover Rate: <b class="text-emerald-600">2.4x</b></p></div>
+      <div class="bg-white p-3 rounded-xl border shadow-sm space-y-1"><h3 class="font-bold text-amber-600">⚠️ Bottleneck Index</h3><p>Critical Delay Points: <b class="text-rose-600">Order #102</b> | Material Lag: <b class="text-rose-600">Packaging Boxes (-60)</b></p></div>
+    </main>
+    <main id="ai-tab" class="tab p-4 space-y-3 text-xs">
+      <div class="bg-blue-950 text-white p-4 rounded-2xl shadow space-y-3 border border-amber-400/30 flex flex-col h-[400px]">
+        <div class="flex items-center space-x-2 border-b border-white/10 pb-2"><i class="fa-solid fa-robot text-amber-400 text-sm"></i><h3 class="font-bold text-amber-400 text-sm">O.P.T.I.M.A. Assistant</h3></div>
+        <div id="ai-chat-feed" class="flex-1 overflow-y-auto space-y-3 pr-1 text-[11px]"><div class="bg-white/10 p-3 rounded-xl border border-amber-400/20 space-y-1"><p><b>Hello!</b> Business movement report indicates 2.4x stock velocity with minor bottlenecks in packaging.</p></div></div>
+        <div class="pt-2 border-t border-white/10 flex space-x-2"><input type="text" id="ai-chat-input" placeholder="Ask AI..." class="flex-1 bg-slate-900 border border-slate-700 p-2.5 rounded-xl text-white text-xs"><button onclick="sendAiMessage()" class="bg-amber-500 font-bold px-4 py-2.5 rounded-xl text-slate-950"><i class="fa-solid fa-paper-plane"></i></button></div>
+      </div>
+    </main>
+    <main id="settings-tab" class="tab p-4 space-y-3 text-xs">
+      <h2 class="font-bold text-sm text-blue-950">Settings & Info</h2>
+      <div class="bg-white p-3 rounded-xl border shadow-sm space-y-1"><h3 class="font-bold text-amber-600">👤 Active Profile Type</h3><p id="settings-role-txt" class="text-slate-600 font-medium">Business Owner Account</p></div>
+      <div class="bg-white p-3 rounded-xl border shadow-sm space-y-1"><h3 class="font-bold text-amber-600">ℹ️ About Us</h3><p class="text-slate-600">O.P.T.I.M.A. is a next-generation Royal OS application built to streamline supply chain coordination, order tracking, and AI-powered operational insights for modern enterprises.</p></div>
+      <div class="bg-white p-3 rounded-xl border shadow-sm space-y-1"><h3 class="font-bold text-amber-600">🏷️ App Version</h3><p class="text-slate-600 font-semibold">v2.4.0-stable</p></div>
+    </main>
+  </div>
+  <div id="notifications-modal" class="modal p-4"><div class="bg-white rounded-2xl p-5 w-full max-w-sm space-y-3 text-xs">
+    <div class="flex justify-between items-center border-b pb-2"><h3 class="font-bold text-sm text-blue-950">Notifications</h3><button onclick="toggleModal('notifications-modal', false)" class="text-slate-400"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="space-y-2 max-h-60 overflow-y-auto">
+      <div class="p-2.5 bg-rose-50 border border-rose-100 rounded-xl space-y-0.5"><b>⚠️ Packaging Shortage</b><p class="text-[11px] text-slate-600">Inventory warning: Packaging Boxes count dropped to 20 units.</p><span class="text-[9px] text-slate-400">10 mins ago</span></div>
+      <div class="p-2.5 bg-blue-50 border border-blue-100 rounded-xl space-y-0.5"><b>📦 New Order #102</b><p class="text-[11px] text-slate-600">Customer Juan requested 50 Cocoa Brownies.</p><span class="text-[9px] text-slate-400">1 hour ago</span></div>
+    </div>
+    <button onclick="toggleModal('notifications-modal', false)" class="w-full bg-blue-950 text-white py-2 rounded-xl font-bold">Close</button>
+  </div></div>
+  <div id="add-order-modal" class="modal p-4"><div class="bg-white rounded-2xl p-5 w-full max-w-xs space-y-3 text-xs"><h3 class="font-bold text-blue-950">New Order</h3><input type="text" placeholder="Customer" class="w-full border p-2 rounded"><button onclick="toggleModal('add-order-modal', false)" class="w-full bg-blue-950 text-white py-2 rounded font-bold">Add</button></div></div>
+  <div id="add-stock-modal" class="modal p-4"><div class="bg-white rounded-2xl p-5 w-full max-w-xs space-y-3 text-xs"><h3 class="font-bold text-blue-950">Add Stock</h3><input type="text" placeholder="Material" class="w-full border p-2 rounded"><button onclick="toggleModal('add-stock-modal', false)" class="w-full bg-blue-950 text-white py-2 rounded font-bold">Save</button></div></div>
+  <div id="qr-modal" class="modal p-4"><div class="bg-white rounded-2xl p-6 w-full max-w-xs space-y-4 text-center text-xs"><h3 id="qr-title" class="font-bold text-blue-950">QR Code</h3><img id="qr-img" src="" class="w-32 h-32 mx-auto"><button onclick="toggleModal('qr-modal', false)" class="w-full bg-blue-950 text-white py-2 rounded font-bold">Close</button></div></div>
+  <script>
+    const switchView = v => { document.querySelectorAll('.view').forEach(e => e.classList.remove('active')); document.getElementById(v).classList.add('active'); };
+    const showTab = t => { document.querySelectorAll('.tab').forEach(e => e.classList.remove('active')); document.getElementById(t).classList.add('active'); };
+    const toggleModal = (m, s) => document.getElementById(m).classList[s ? 'add' : 'remove']('open');
+    const openRoleModal = () => toggleModal('role-modal', true);
+    function selectRoleType(type) { 
+      toggleModal('role-modal', false); 
+      switchView(type === 'owner' ? 'owner-signup-view' : 'supplier-signup-view');
+      const supplierSec = document.getElementById('owner-supplier-section');
+      const roleTxt = document.getElementById('settings-role-txt');
+      if(type === 'owner') {
+        document.getElementById('welcome-msg').innerText = "Welcome to O.P.T.I.M.A.!";
+        document.getElementById('sub-msg').innerText = "Dashboard & Supplier Network";
+        if(supplierSec) supplierSec.innerHTML = '<div class="flex justify-between items-center"><h3 class="font-bold text-sm text-blue-950">List of Suppliers</h3><span class="text-[10px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">Verified</span></div><input type="text" placeholder="Find Supplier..." class="w-full bg-slate-50 border p-2.5 rounded-xl text-xs"><div class="space-y-2"><div class="flex justify-between items-center p-2.5 bg-slate-50 rounded-xl border"><div><b>Supplier A</b><p class="text-[10px] text-slate-500">Packaging Boxes • Cocoa Powder</p></div><button onclick="openQr(\'Supplier A\', \'Contact: suppA@optima.com\')" class="text-blue-950 font-bold"><i class="fa-solid fa-qrcode"></i></button></div></div>';
+        if(roleTxt) roleTxt.innerText = "Business Owner Account";
+      } else {
+        document.getElementById('welcome-msg').innerText = "Welcome to O.P.T.I.M.A.!";
+        document.getElementById('sub-msg').innerText = "Let's set up your stocks.";
+        if(supplierSec) supplierSec.innerHTML = '<div class="flex justify-between items-center"><h3 class="font-bold text-sm text-blue-950">Supplier Portal</h3><span class="text-[10px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">Active</span></div><p class="text-slate-500">Manage your catalog items, track raw material supplies, and process incoming business requests.</p>';
+        if(roleTxt) roleTxt.innerText = "Supplier Account";
+      }
+    }
+    function openQr(t, d) { document.getElementById('qr-title').innerText = t; document.getElementById('qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(d)}`; toggleModal('qr-modal', true); }
+    function sendAiMessage() {
+      const input = document.getElementById('ai-chat-input'), feed = document.getElementById('ai-chat-feed'), text = input.value.trim();
+      if(!text) return;
+      feed.innerHTML += `<div class="bg-amber-500/20 p-2.5 rounded-xl text-right text-amber-200"><b>You:</b> ${text}</div>`; input.value = '';
+      setTimeout(() => {
+        feed.innerHTML += `<div class="bg-white/10 p-2.5 rounded-xl text-slate-100"><b>AI:</b> Movement report is steady at 2.4x velocity, with Supplier A supporting inventory flow.</div>`;
+        feed.scrollTop = feed.scrollHeight;
+      }, 400);
+    }
+  </script>
+</body>
+</html>
+
